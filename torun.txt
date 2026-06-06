@@ -1,0 +1,61 @@
+Streaming Speech-to-Intent Router - Run Checklist
+
+1. Open this project folder:
+   cd "/Users/sairammaruri/Desktop/new projects - 2/Streaming Speech-to-Intent Router"
+
+2. Create and activate a Python virtual environment:
+   python3.11 -m venv .venv
+   source .venv/bin/activate
+
+3. Install the project:
+   pip install -e ".[mlx,export,dev]"
+
+4. Create a local config file:
+   cp config.example.yaml config.yaml
+
+5. Add the local Whisper model:
+   mkdir -p models
+
+   Put your whisper.cpp model at:
+   models/ggml-base.en-q5_1.bin
+
+   If the file name is different, edit config.yaml and update:
+   transcription.model
+
+6. Grant macOS permissions:
+   System Settings -> Privacy & Security
+
+   Required:
+   - Microphone for Terminal or the app used to run this project.
+
+   Usually needed:
+   - Accessibility for hot-key support.
+   - Automation for Messages, Calendar, Music, Reminders, and System Events actions.
+   - Screen Recording for screenshot actions.
+
+7. Generate training data, if models/intent_logreg.joblib does not exist:
+   export ANTHROPIC_API_KEY="your_api_key_here"
+   python scripts/generate_training.py --count 50
+
+8. Train the intent classifier:
+   python scripts/train_intent.py --export-onnx
+
+9. Run always-listening mode:
+   s2i listen --config config.yaml
+
+10. Or run hold-to-talk mode:
+    s2i listen --config config.yaml --hotkey
+
+11. Or run the menu bar app:
+    s2i-menubar
+
+12. Test intent classification without microphone/actions:
+    s2i classify "open Safari" --config config.yaml
+
+13. Run tests:
+    pytest
+
+Notes:
+- Default hot-key is fn+space. If it does not work, change activation.hotkey in config.yaml to ctrl+space.
+- Network actions are disabled by default. Enable actions.privacy.allow_network only if you want network behavior.
+- MIT license is included in LICENSE.
