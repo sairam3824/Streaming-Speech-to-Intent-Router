@@ -1,0 +1,73 @@
+intents:
+  open_app:
+    description: Open a macOS application by name.
+    examples:
+      - open Safari
+      - launch Calendar
+      - start Messages
+  send_imessage:
+    description: Send an iMessage using AppleScript.
+    examples:
+      - text Priya that I am running late
+      - send a message to Alex saying see you soon
+      - iMessage Mom I landed safely
+  query_calendar:
+    description: Read upcoming Calendar events.
+    examples:
+      - what is on my calendar today
+      - show my next meeting
+      - do I have anything tomorrow morning
+  web_search:
+    description: Search the web in the default browser.
+    examples:
+      - search the web for local llm benchmarks
+      - google best ramen near me
+      - look up today's weather
+  set_timer:
+    description: Create a timer or reminder.
+    examples:
+      - set a timer for ten minutes
+      - remind me in one hour to check the oven
+      - start a 25 minute focus timer
+  play_music:
+    description: Control Music playback.
+    examples:
+      - play lo-fi beats
+      - pause the music
+      - skip this song
+  take_note:
+    description: Append a note to the configured notes file.
+    examples:
+      - note that the router needs a latency graph
+      - take a note buy printer paper
+      - write this down deploy after tests pass
+  summarize_clipboard:
+    description: Summarize text currently copied to the clipboard.
+    examples:
+      - summarize my clipboard
+      - give me the gist of what I copied
+      - explain the copied text briefly
+  ask_llm:
+    description: Ask the local LLM fallback to answer the transcript.
+    examples:
+      - ask the model how do I write a launch agent
+      - explain why transformers need attention
+      - what is the best way to profile python latency
+  screenshot:
+    description: Capture a screenshot.
+    examples:
+      - take a screenshot
+      - capture the screen
+      - screenshot this window
+  system_setting:
+    description: Toggle or open a macOS system setting.
+    examples:
+      - turn on dark mode
+      - open bluetooth settings
+      - mute my Mac
+  exit:
+    description: Stop the router.
+    examples:
+      - stop listening
+      - quit speech router
+      - exit the voice assistant
